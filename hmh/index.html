@@ -3,8 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Human, Meta-Human, Humanoid</title>
+  <title>Human, Meta-Human, Humanoid — HMH</title>
+  <meta name="description" content="See how a single third-person video becomes whole-body humanoid motion. Explore synchronized demonstrations, the method and 10,880 physics simulation trials.">
+  <link rel="canonical" href="https://swjthedad.github.io/hmh/">
+  <meta name="theme-color" content="#f9f9f6">
+  <meta property="og:title" content="Human, Meta-Human, Humanoid">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://swjthedad.github.io/hmh/">
+  <meta property="og:image" content="https://swjthedad.github.io/hmh/assets/social.jpg">
+  <meta property="og:description" content="From monocular video to whole-body humanoid loco-manipulation. Interactive demos and research paper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos">
+  <meta name="citation_author" content="Weijie Shen">
+  <meta name="citation_author" content="Yitian Liu">
+  <meta name="citation_author" content="Zhixuan Liang">
+  <meta name="citation_author" content="Yiming Meng">
+  <meta name="citation_author" content="Yusen Qin">
+  <meta name="citation_author" content="Yichao Yan">
+  <meta name="citation_author" content="XiaoKang Yang">
+  <meta name="citation_author" content="Feng Yang">
+  <meta name="citation_author" content="Lei Xu">
+  <meta name="citation_author" content="Xinping Guan">
+  <meta name="citation_author" content="Yao Mu">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_pdf_url" content="https://swjthedad.github.io/hmh/paper.pdf">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/HMHSerif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-<body></body>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13.5 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8.5L13.5 2.5Zm0 0V8.5h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-1 1-1.4 1.9-.9l12 7.2a1.04 1.04 0 0 1 0 1.8l-12 7.2c-.9.5-1.9.1-1.9-.9Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M3 14.2C3 9 5.1 6.1 10 5v3.1c-2.5.8-3.2 2.2-3.2 3.7H10V19H3Zm11 0C14 9 16.1 6.1 21 5v3.1c-2.5.8-3.2 2.2-3.2 3.7H21V19h-7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="mop" viewBox="0 0 24 24"><path d="m17 2-5 13M5 15h13l3 5H2Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M7 7v14m10-14v14"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5v3"/></symbol>
+    <symbol id="chair" viewBox="0 0 24 24"><path d="M6 14V5c0-2 1-2 2-2h8c1 0 2 0 2 2v9M4 14h16v3H4zM6 17l-1 5m13-5 1 5M6 9h12"/></symbol>
+    <symbol id="bottle" viewBox="0 0 24 24"><path d="M9.5 2h5v5c0 2 3 2 3 5v8q0 2-2 2h-7q-2 0-2-2v-8c0-3 3-3 3-5ZM9.5 5h5m-8 8h11m-11 5h11"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="head">
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="HMH home"><img src="assets/mark.svg" alt="" width="41" height="31">HMH</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a>
+        <a href="#citation" class="cite-link"><svg><use href="#quote"/></svg>Cite</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="cover" aria-labelledby="title">
+      <div class="wrap spread">
+        <div class="intro">
+          <h1 id="title"><span>Human,</span> <em>Meta-Human,</em> <span>Humanoid</span></h1>
+          <p class="subtitle">One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos</p>
+          <div class="actions">
+            <a class="button dark" href="paper.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Read paper <svg class="arrow"><use href="#arrow"/></svg></a>
+            <a class="button ghost" href="media/overview.mp4" id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg>Watch video <span>2:14</span></a>
+          </div>
+        </div>
+        <figure class="studio" aria-label="A human mesh, a reconstructed Meta-Human and a simulated humanoid carry a case.">
+          <div class="ground"></div>
+          <div class="subject mesh"><img src="assets/mesh.webp" alt="" width="983" height="2133"></div>
+          <div class="subject avatar"><img src="assets/avatar.webp" alt="" width="885" height="2134" fetchpriority="high"></div>
+          <div class="subject bot"><img src="assets/humanoid.webp" alt="" width="775" height="1927" fetchpriority="high"></div>
+        </figure>
+      </div>
+    </section>
+    <section class="credits wrap" aria-label="Authors">
+      <p><span>Weijie Shen<sup>*</sup></span> <span>Yitian Liu<sup>*</sup></span> <span>Zhixuan Liang</span> <span>Yiming Meng</span> <span>Yusen Qin</span> <span>Yichao Yan</span>
+      <br><span>XiaoKang Yang</span> <span>Feng Yang</span> <span>Lei Xu</span> <span>Xinping Guan<sup>†</sup></span> <span>Yao Mu<sup>†</sup></span></p>
+      <div><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding authors</span></div>
+    </section>
+    <section class="wrap section demos" id="demos">
+      <div class="eyebrow"><i></i>Demonstrations</div>
+      <div class="section-heading"><h2>One motion, <em>three views</em></h2>
+      <p>Follow a task from a single camera through 3D reconstruction to a humanoid moving in physics simulation.</p></div>
+      <div class="tasks" role="group" aria-label="Choose a demonstration">
+        <button data-id="mop" aria-pressed="true"><svg><use href="#mop"/></svg>Mopping</button>
+        <button data-id="case" aria-pressed="false"><svg><use href="#case"/></svg>Carrying a case</button>
+        <button data-id="box" aria-pressed="false"><svg><use href="#box"/></svg>Lifting a box</button>
+        <button data-id="chair" aria-pressed="false"><svg><use href="#chair"/></svg>Pushing a chair</button>
+        <button data-id="bottle" aria-pressed="false"><svg><use href="#bottle"/></svg>Picking up a bottle</button>
+      </div>
+      <div class="player" id="gallery">
+        <div class="triptych">
+          <video id="demo" src="media/mop.mp4" preload="none" poster="media/mop.webp" aria-label="Mopping comparison, slow motion" muted playsinline loop controls></video>
+          <div class="labels" aria-hidden="true"><span>Human</span><span>Meta-Human</span><span>Humanoid</span></div>
+        </div>
+        <div class="controls" hidden>
+          <button class="playback" aria-label="Play demo"><svg><use href="#play"/></svg></button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Demo progress">
+          <span id="timing">0:00 / 0:04</span><button id="speed" aria-label="Playback speed">1×</button>
+          <button id="wide" aria-label="Expand demo"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="demo-info"><span id="detail" aria-live="polite">Watch the contact between the mop head and the floor as the hands change direction.</span><span>Slow motion · MuJoCo</span></div>
+    </section>
+
+    <section id="method" class="method"><div class="wrap section">
+      <div class="eyebrow"><i></i>Method</div>
+      <h2>How motion <em>transfers</em></h2>
+      <div class="method-layout">
+        <div class="method-list">
+          <details open name="method" data-stage="0">
+            <summary><span>01</span> Reconstruct the interaction <svg><use href="#plus"/></svg></summary>
+            <div class="explain"><h3>Agent-Guided 4D Reconstruction</h3><p>When one hand disappears behind the chair, how can we locate it? Multimodal agents identify intervals with a steady grip. The solver uses visible frames to estimate the wrist’s pose relative to the chair throughout each interval.</p><a href="paper.pdf#page=3" target="_blank" rel="noopener">Read section 3.1 <svg><use href="#arrow"/></svg></a></div>
+          </details>
+          <details name="method" data-stage="1">
+            <summary><span>02</span> Transfer the grasp <svg><use href="#plus"/></svg></summary>
+            <div class="explain"><h3>Contact-Guided Whole-Body Retargeting</h3><p>Twelve regions across each palm and its fingers describe the grasp. The solver maps contacts to the robot’s hands, then adjusts its posture and steps to keep balance and avoid collisions.</p><a href="paper.pdf#page=5" target="_blank" rel="noopener">Read section 3.2 <svg><use href="#arrow"/></svg></a></div>
+          </details>
+          <details name="method" data-stage="2">
+            <summary><span>03</span> Control the whole body <svg><use href="#plus"/></svg></summary>
+            <div class="explain"><h3>Differentiable World-Model Control</h3><p>During training, a world model predicts how contact and object motion change under load. In simulation, the policy adjusts the robot’s body and finger commands 50 times a second.</p><a href="paper.pdf#page=6" target="_blank" rel="noopener">Read section 3.3 <svg><use href="#arrow"/></svg></a></div>
+          </details>
+        </div>
+        <div class="method-view">
+          <figure>
+            <div class="viewport"><video muted loop playsinline preload="none" poster="media/orbit.webp" src="media/orbit.mp4" aria-label="View rotating around the reconstructed hands on the chair"></video><button class="playback" aria-label="Play reconstruction"><svg><use href="#play"/></svg></button></div>
+            <figcaption>Rotating around one reconstructed frame reveals the estimated grip.</figcaption>
+          </figure>
+          <figure hidden>
+            <div class="viewport compare">
+              <img src="media/robot.webp" alt="Simulated robot’s left hand" loading="lazy">
+              <img src="media/meta.webp" alt="Estimated left hand on the same chair rail" loading="lazy">
+              <span class="handle" aria-hidden="true"><i>↔</i></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the Meta-Human grip">
+            </div>
+            <figcaption>Drag to compare the Meta-Human and robot grips from the same angle.</figcaption>
+          </figure>
+          <figure hidden>
+            <div class="viewport"><video muted loop playsinline preload="none" src="media/control.mp4" poster="media/control.webp" aria-label="Simulated robot tracking the mop under load"></video><button class="playback" aria-label="Play simulation"><svg><use href="#play"/></svg></button></div>
+            <figcaption>Closed-loop tracking in simulation, with the object free to move.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div></section>
+    <section id="results" class="wrap section results">
+      <div class="eyebrow"><i></i>Results</div>
+      <h2>Tracking in <em>simulation</em></h2>
+      <div class="data-layout">
+        <div class="summary">
+          <strong id="metricTotal">76.7<small>%</small></strong>
+          <h3 id="metricName">Overall tracking success</h3>
+          <p id="metricNote" aria-live="polite">The humanoid tracked the reference in 8,345 of 10,880 randomized MuJoCo trials, with no mid-episode object resets.</p>
+          <a href="paper.pdf#page=9" class="source" target="_blank" rel="noopener">View evaluation <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="chart">
+          <div class="metrics" role="group" aria-label="Evaluation metric"><button aria-pressed="true">Tracking</button><button aria-pressed="false">Contact safety</button><button aria-pressed="false">Stability</button></div>
+          <ul id="bars">
+            <li><span>Carton carrying</span><i style="--percent:75%"></i><b>75.0%</b></li>
+            <li><span>Floor mopping</span><i style="--percent:89.6%"></i><b>89.6%</b></li>
+            <li><span>Case carrying</span><i style="--percent:72.3%"></i><b>72.3%</b></li>
+            <li><span>Chair tucking</span><i style="--percent:99.5%"></i><b>99.5%</b></li>
+            <li><span>Door opening</span><i style="--percent:42%"></i><b>42.0%</b></li>
+            <li><span>Bottle pickup</span><i style="--percent:71.8%"></i><b>71.8%</b></li>
+          </ul>
+          <p>85 of 125 videos yielded references · 128 trials each · 7 rooms</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="citation"><div class="wrap section">
+      <div class="citation-head"><h2>Citation</h2><button class="button ghost" id="copy"><svg><use href="#icon-copy"/></svg><span>Copy BibTeX</span></button></div>
+      <pre tabindex="0" aria-label="BibTeX entry"><code id="bib">@misc{shen2026hmh,
+  title = {Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos},
+  author = {Shen, Weijie and Liu, Yitian and Liang, Zhixuan and Meng, Yiming and Qin, Yusen and Yan, Yichao and Yang, XiaoKang and Yang, Feng and Xu, Lei and Guan, Xinping and Mu, Yao},
+  year = {2026},
+  howpublished = {Preprint},
+  url = {https://swjthedad.github.io/hmh/}
+}</code></pre>
+      <div role="status" class="sr" id="copyStatus"></div>
+    </div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top" aria-label="HMH home"><img src="assets/mark.svg" width="34" height="26" alt="">HMH</a><p>Human, Meta-Human, Humanoid · 2026</p><a href="#top" class="up">Back to top <svg><use href="#down"/></svg></a></footer>
+  <dialog id="film" aria-label="Project film">
+    <button id="dismiss" aria-label="Close video"><svg><use href="#close"/></svg></button>
+    <video controls playsinline preload="none" src="media/overview.mp4" aria-label="Human, Meta-Human, Humanoid project film"><track kind="captions" src="media/overview.vtt" label="English" srclang="en"></video>
+  </dialog>
+</body>
 </html>

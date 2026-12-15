@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00.708 --> 00:03.232
+Can a robot learn to hold a mop
+
+00:03.232 --> 00:05.082
+just by watching someone use it?
+
+00:06.027 --> 00:09.272
+The agent checks the reconstructed motion against the video.
+
+00:09.450 --> 00:13.030
+If they disagree, it asks a solver to refit the motion.
+
+00:13.656 --> 00:16.778
+The agent starts by grouping clips filmed in the same room.
+
+00:18.060 --> 00:19.930
+It checks the masks and uses depth
+
+00:19.930 --> 00:23.040
+to recover one consistent mop size across clips.
+
+00:23.116 --> 00:25.633
+The room has separate visual and collision layers.
+
+00:25.633 --> 00:27.895
+Can a wrist reach the handle safely?
+
+00:28.040 --> 00:30.396
+The wrist needs twenty-two millimeters of clearance.
+
+00:30.396 --> 00:32.980
+Any less triggers a revision and a recheck.
+
+00:33.080 --> 00:35.103
+Now watch the mop head in this clip.
+
+00:35.103 --> 00:38.670
+It lifts off the floor, but the first pass assumed floor contact.
+
+00:38.720 --> 00:42.988
+The agent marks frames eighty-six through one hundred and two as airborne.
+
+00:42.988 --> 00:44.950
+The solver refits the trajectory.
+
+00:45.090 --> 00:46.595
+Look at both thumbs.
+
+00:46.595 --> 00:50.680
+They hook over the top rail, on the side facing the seat.
+
+00:51.283 --> 00:54.410
+As the chair turns, the left hand slips out of view.
+
+00:54.410 --> 00:55.831
+Where is it holding on?
+
+00:57.369 --> 01:00.547
+The agent looks back to see which end the left hand holds
+
+01:00.547 --> 01:02.248
+and how the fingers curl.
+
+01:02.958 --> 01:05.204
+The solver tracks the grip with the chair,
+
+01:05.204 --> 01:07.896
+adjusting the wrist and fingers within reach.
+
+01:07.980 --> 01:12.000
+Another view shows the thumb and middle finger on opposite sides.
+
+01:12.436 --> 01:14.988
+But a robot hand is shaped differently.
+
+01:15.988 --> 01:20.046
+Twelve regions per hand capture where the fingers and palm touch the chair.
+
+01:20.480 --> 01:22.943
+We fit the robot hand to those contacts,
+
+01:22.943 --> 01:25.980
+then adjust the body for balance and collision avoidance.
+
+01:26.110 --> 01:28.087
+That gives us a reference motion.
+
+01:28.087 --> 01:30.380
+Under load, the mop can still slip.
+
+01:30.430 --> 01:34.402
+During training, a differentiable world model predicts motion and contact,
+
+01:34.402 --> 01:36.400
+helping a policy learn corrections.
+
+01:36.480 --> 01:38.093
+Every twenty milliseconds,
+
+01:38.093 --> 01:42.000
+the policy uses simulation feedback to adjust the joint targets.
+
+02:00.120 --> 02:01.676
+Across seven rooms,
+
+02:01.676 --> 02:05.160
+we ran over ten thousand randomized simulations.
+
+02:05.280 --> 02:09.178
+The robot completed seventy-six point seven percent of the trials.
+
+02:09.440 --> 02:10.740
+From everyday video
+
+02:10.740 --> 02:13.500
+to robot motion tested in physics simulation.
