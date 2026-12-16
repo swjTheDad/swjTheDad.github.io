@@ -46,6 +46,9 @@ h1 em{white-space:nowrap;font-size:1.185em;line-height:.99;margin:.022em 0 .066e
 h1 span:last-child{color:#bb4f26}
 .subtitle{font-size:clamp(18px,1.5vw,22px);line-height:1.43;color:#3a4b4e;margin-top:clamp(24px,2.1vw,33px);max-width:23em;letter-spacing:-.029em;text-wrap:balance}
 .actions{gap:14px;margin-top:clamp(27px,2.5vw,40px);flex-wrap:wrap}
+.code-release{margin-top:20px;font-size:14px;line-height:1.55;color:var(--muted);text-wrap:balance}
+.code-release strong{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--green);margin-bottom:2px}
+.code-release span{white-space:nowrap}
 .button{height:52px;padding:0 24px;justify-content:center;border-radius:30px;gap:10px;font-size:15px;white-space:nowrap;font-weight:500;line-height:1.2}
 .button.dark{color:white;background:var(--ink)}
 .dark .arrow{width:15px;margin-left:4px}
@@ -234,6 +237,8 @@ dialog button:hover{background:var(--green)}
   h1{font-size:clamp(42px,14.55vw,79px);line-height:.95;margin:0}
   .subtitle{font-size:clamp(15px,3.88vw,19px);margin:19px auto 0;max-width:22em}
   .actions{justify-content:center;margin-top:22px;gap:11px}
+  .code-release{margin:17px auto 0;font-size:13px;max-width:32em}
+  .code-release strong{justify-content:center}
   .actions .button{height:45px;font-size:14px;padding-inline:18px}
   .studio{position:relative;transform:none;inset:auto;width:min(101%,540px);margin-left:6%}
   .ground{perspective:350px}

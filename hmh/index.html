@@ -26,11 +26,13 @@
   <meta name="citation_author" content="Xinping Guan">
   <meta name="citation_author" content="Yao Mu">
   <meta name="citation_publication_date" content="2026/12/14">
-  <meta name="citation_pdf_url" content="https://swjthedad.github.io/hmh/paper.pdf">
+  <meta name="citation_arxiv_id" content="2612.23185">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.23185">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.23185">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/HMHSerif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2612.23185">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -71,9 +73,13 @@
           <h1 id="title"><span>Human,</span> <em>Meta-Human,</em> <span>Humanoid</span></h1>
           <p class="subtitle">One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos</p>
           <div class="actions">
-            <a class="button dark" href="paper.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Read paper <svg class="arrow"><use href="#arrow"/></svg></a>
+            <a class="button dark" href="https://arxiv.org/abs/2612.23185" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Read on arXiv <svg class="arrow"><use href="#arrow"/></svg></a>
             <a class="button ghost" href="media/overview.mp4" id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg>Watch video <span>2:14</span></a>
           </div>
+          <p class="code-release">
+            <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code coming soon</strong>
+            We’ll release it once we finish refactoring with <span>GPT-6.3 Astra</span>.
+          </p>
         </div>
         <figure class="studio" aria-label="A human mesh, a reconstructed Meta-Human and a simulated humanoid carry a case.">
           <div class="ground"></div>
@@ -121,15 +127,15 @@
         <div class="method-list">
           <details open name="method" data-stage="0">
             <summary><span>01</span> Reconstruct the interaction <svg><use href="#plus"/></svg></summary>
-            <div class="explain"><h3>Agent-Guided 4D Reconstruction</h3><p>When one hand disappears behind the chair, how can we locate it? Multimodal agents identify intervals with a steady grip. The solver uses visible frames to estimate the wrist’s pose relative to the chair throughout each interval.</p><a href="paper.pdf#page=3" target="_blank" rel="noopener">Read section 3.1 <svg><use href="#arrow"/></svg></a></div>
+            <div class="explain"><h3>Agent-Guided 4D Reconstruction</h3><p>When one hand disappears behind the chair, how can we locate it? Multimodal agents identify intervals with a steady grip. The solver uses visible frames to estimate the wrist’s pose relative to the chair throughout each interval.</p><a href="https://arxiv.org/pdf/2612.23185#page=3" target="_blank" rel="noopener">Read section 3.1 <svg><use href="#arrow"/></svg></a></div>
           </details>
           <details name="method" data-stage="1">
             <summary><span>02</span> Transfer the grasp <svg><use href="#plus"/></svg></summary>
-            <div class="explain"><h3>Contact-Guided Whole-Body Retargeting</h3><p>Twelve regions across each palm and its fingers describe the grasp. The solver maps contacts to the robot’s hands, then adjusts its posture and steps to keep balance and avoid collisions.</p><a href="paper.pdf#page=5" target="_blank" rel="noopener">Read section 3.2 <svg><use href="#arrow"/></svg></a></div>
+            <div class="explain"><h3>Contact-Guided Whole-Body Retargeting</h3><p>Twelve regions across each palm and its fingers describe the grasp. The solver maps contacts to the robot’s hands, then adjusts its posture and steps to keep balance and avoid collisions.</p><a href="https://arxiv.org/pdf/2612.23185#page=5" target="_blank" rel="noopener">Read section 3.2 <svg><use href="#arrow"/></svg></a></div>
           </details>
           <details name="method" data-stage="2">
             <summary><span>03</span> Control the whole body <svg><use href="#plus"/></svg></summary>
-            <div class="explain"><h3>Differentiable World-Model Control</h3><p>During training, a world model predicts how contact and object motion change under load. In simulation, the policy adjusts the robot’s body and finger commands 50 times a second.</p><a href="paper.pdf#page=6" target="_blank" rel="noopener">Read section 3.3 <svg><use href="#arrow"/></svg></a></div>
+            <div class="explain"><h3>Differentiable World-Model Control</h3><p>During training, a world model predicts how contact and object motion change under load. In simulation, the policy adjusts the robot’s body and finger commands 50 times a second.</p><a href="https://arxiv.org/pdf/2612.23185#page=6" target="_blank" rel="noopener">Read section 3.3 <svg><use href="#arrow"/></svg></a></div>
           </details>
         </div>
         <div class="method-view">
@@ -161,7 +167,7 @@
           <strong id="metricTotal">76.7<small>%</small></strong>
           <h3 id="metricName">Overall tracking success</h3>
           <p id="metricNote" aria-live="polite">The humanoid tracked the reference in 8,345 of 10,880 randomized MuJoCo trials, with no mid-episode object resets.</p>
-          <a href="paper.pdf#page=9" class="source" target="_blank" rel="noopener">View evaluation <svg><use href="#arrow"/></svg></a>
+          <a href="https://arxiv.org/pdf/2612.23185#page=9" class="source" target="_blank" rel="noopener">View evaluation <svg><use href="#arrow"/></svg></a>
         </div>
         <div class="chart">
           <div class="metrics" role="group" aria-label="Evaluation metric"><button aria-pressed="true">Tracking</button><button aria-pressed="false">Contact safety</button><button aria-pressed="false">Stability</button></div>
@@ -184,8 +190,10 @@
   title = {Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos},
   author = {Shen, Weijie and Liu, Yitian and Liang, Zhixuan and Meng, Yiming and Qin, Yusen and Yan, Yichao and Yang, XiaoKang and Yang, Feng and Xu, Lei and Guan, Xinping and Mu, Yao},
   year = {2026},
-  howpublished = {Preprint},
-  url = {https://swjthedad.github.io/hmh/}
+  eprint = {2612.23185},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.23185}
 }</code></pre>
       <div role="status" class="sr" id="copyStatus"></div>
     </div></section>
